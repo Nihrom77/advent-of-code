@@ -1,15 +1,15 @@
 package main.java.com.common;
 
+import com.sun.management.ThreadMXBean;
+
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.function.Function;
 
 public final class Utils {
 
-    private static final com.sun.management.ThreadMXBean TMX =
-            (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+    private static final ThreadMXBean TMX = (ThreadMXBean) ManagementFactory.getThreadMXBean();
 
     public static String[] readInput(String path) {
         try {
@@ -29,12 +29,12 @@ public final class Utils {
         long t2 = System.currentTimeMillis();
         long after = TMX.getCurrentThreadAllocatedBytes();
 
-        long used =  (after - before) / 1024;
+        long used = (after - before) / 1024;
 
         if (expected != result) {
             throw new RuntimeException("expected=" + expected + " get=" + result);
         } else {
-            System.out.println("Processed " + expected + " in " + (t2 - t1) + "ms; Memmory: "+ used+"Kb");
+            System.out.println("Processed " + expected + " in " + (t2 - t1) + "ms; Memmory: " + used + "Kb");
 
         }
     }
